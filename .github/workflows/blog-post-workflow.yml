@@ -35,6 +35,8 @@ jobs:
         with:
           feed_list: 'https://yenchiu.com/rss.xml'
           max_post_count: '3'
+          template: '**$counter · $title** [↗]($url "阅读全文")$newline$newline'
+          tag_post_pre_newline: 'true'
           commit_message: 'chore: 同步博客最新文章'
           retry_count: '3'
           retry_wait_time: '5000'
