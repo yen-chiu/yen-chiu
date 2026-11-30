@@ -6,7 +6,7 @@ name: GitHub-Profile-3D-Contrib
 #
 # - schedule：每天北京时间 02:00 更新（UTC 18:00）
 # - workflow_dispatch：想立刻刷新时手动跑
-# - push：本仓库有改动时顺手更新（README / 生成的图不触发，避免自己触发自己）
+# - push：仅工作流自身变更时运行，避免无关资源修改反复触发
 on:
   schedule:
     # UTC 18:00 == 北京时间次日 02:00
@@ -14,9 +14,8 @@ on:
   workflow_dispatch:
   push:
     branches: [master]
-    paths-ignore:
-      - "README.md"
-      - "profile-3d-contrib/**"
+    paths:
+      - ".github/workflows/3d-contrib.yml"
 
 permissions:
   contents: write
@@ -32,6 +31,9 @@ jobs:
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
 
       - name: 生成 3D 贡献图
         uses: yoshi389111/github-profile-3d-contrib@0.7.1
@@ -43,16 +45,28 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile-3d-contrib
+          set -euo pipefail
+          base="$(git rev-parse HEAD)"
+          git add -- profile-3d-contrib/
           if git diff --cached --quiet; then
             echo "3D 贡献图没有变化，跳过提交"
             exit 0
           fi
           git commit -m "chore: 更新 3D 贡献图"
-          # 其它工作流可能同时推了 master，先变基再推，失败重试几次
+
+          # 只提交本次生成的图片；如果远端已有更新的图片，保留远端版本。
           for i in 1 2 3; do
-            git pull --rebase --autostash origin master || true
-            if git push; then
+            git fetch origin master
+            if ! git diff --quiet "$base" origin/master -- profile-3d-contrib/; then
+              echo "远端已有贡献图更新，跳过过期生成结果"
+              exit 0
+            fi
+            if ! git rebase origin/master; then
+              git rebase --abort
+              echo "变基失败，未推送任何修改" >&2
+              exit 1
+            fi
+            if git push origin HEAD:master; then
               echo "已推送"
               exit 0
             fi
