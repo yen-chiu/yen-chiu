@@ -1,5 +1,7 @@
 <p align="center">
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/images/hero-mobile-dark.svg" />
+  <source media="(max-width: 600px)" srcset="assets/images/hero-mobile-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/images/hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/images/hero-light.svg" />
   <img src="assets/images/hero-light.svg" alt="Wendell · 读书，买花，长大。" width="100%" />
@@ -221,7 +223,7 @@
 </p>
 
 <!-- 资源 -->
-<!-- 头图：自制 SVG，assets/images/hero-light.svg / hero-dark.svg -->
+<!-- 头图：自制 SVG；桌面 hero-light.svg / hero-dark.svg；移动 hero-mobile-light.svg / hero-mobile-dark.svg -->
 <!-- 图标：https://simpleicons.org/ -->
 <!-- 徽章：https://shields.io/ -->
 <!-- 贪吃蛇：https://github.com/Platane/snk （.github/workflows/snake.yml 每天自动更新） -->
