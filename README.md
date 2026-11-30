@@ -18,6 +18,8 @@
 <img src="https://komarev.com/ghpvc/?username=yen-chiu&label=Views&color=6366f1&style=flat-square" alt="访问量" />
 </p>
 
+---
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/images/editorial/about-dark.svg" />
   <img src="assets/images/editorial/about-light.svg" alt="关于 · A few words." width="540" />
@@ -28,6 +30,8 @@
 用 Python、R 与 MATLAB 做数据分析和建模仿真，也折腾 Linux、博客和自动化小工具。代码之外，把读过的书、走过的地方与生活里的片段，慢慢写进[个人博客](https://yenchiu.com)。
 
 > *记录本身，就是一种整理。*
+
+---
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/images/editorial/now-dark.svg" />
@@ -44,42 +48,46 @@
 
 <sub>BASED IN / 长沙</sub>
 
+---
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/images/editorial/projects-dark.svg" />
   <img src="assets/images/editorial/projects-light.svg" alt="作品 · Made with care." width="540" />
 </picture>
 
-<sub>PERSONAL WEBSITE / 个人网站</sub>
+### [Vesper 暮星]
 
-### [Vesper 暮星](https://yenchiu.com)
+<sub>PERSONAL WEBSITE / 个人网站</sub>(https://yenchiu.com)
 
 技术实践、阅读笔记与生活片段。一个长期维护，也不断做减法的个人网站。
 
 <sub>Astro · Vesper · GitHub Pages &nbsp; / &nbsp; [源码 ↗](https://github.com/yen-chiu/yen-chiu.github.io)</sub>
 
-<sub>CONVERSATION & STORIES / 对话与故事</sub>
+### [Echora]
 
-### [Echora](https://yenchiu.com/echora/)
+<sub>CONVERSATION & STORIES / 对话与故事</sub>(https://yenchiu.com/echora/)
 
 与念真聊天，也收藏互动故事和两个网页版老游戏。
 
 <sub>HTML · CSS · JavaScript &nbsp; / &nbsp; [源码 ↗](https://github.com/yen-chiu/echora)</sub>
 
-<sub>NOTES & REFERENCES / 笔记与资料</sub>
+### [Folio]
 
-### [Folio](https://yenchiu.com/folio/)
+<sub>NOTES & REFERENCES / 笔记与资料</sub>(https://yenchiu.com/folio/)
 
 建站笔记、工具备忘与知识整理。从 WendellManual 迁移而来，留给下次需要翻阅的时候。
 
 <sub>Astro · Starlight &nbsp; / &nbsp; [源码 ↗](https://github.com/yen-chiu/folio)</sub>
 
-<sub>LITERARY JOURNAL / 文学期刊</sub>
+### [余白]
 
-### [余白](https://yenchiu.com/journal/)
+<sub>LITERARY JOURNAL / 文学期刊</sub>(https://yenchiu.com/journal/)
 
 为散文、随笔与诗，留一处安放之地。
 
 <sub>读书与写作 &nbsp; / &nbsp; [阅读《余白》 ↗](https://yenchiu.com/journal/)</sub>
+
+---
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/images/editorial/writing-dark.svg" />
@@ -96,11 +104,15 @@
 - [念真怎么上网：纯静态站的搜索与读页架构](https://yenchiu.com/blog/nianzhen-web-architecture)
 <!-- BLOG-POST-LIST:END -->
 
+---
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/images/editorial/activity-dark.svg" />
   <img src="assets/images/editorial/activity-light.svg" alt="日常 · The working notes." width="540" />
 </picture>
 
+
+### 贡献记录
 
 <p align="center">
   <picture>
@@ -117,6 +129,8 @@
     <img src="profile-3d-contrib/profile-green-animate.svg" alt="3D 贡献图" width="100%" />
   </picture>
 </p>
+
+### 数据概览
 
 <p align="center">
   <picture>
@@ -142,6 +156,8 @@
   </picture>
 </p>
 
+### 活动趋势
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/images/activity/activity-dark.svg" />
@@ -150,12 +166,16 @@
   </picture>
 </p>
 
+### 汇总面板
+
 <p align="center">
   <img src="github-metrics.svg" alt="GitHub 汇总面板" width="100%" />
 </p>
 
+---
+
 <details>
-<summary><sub>常用工具与数据</sub></summary>
+<summary><strong>常用工具与数据</strong></summary>
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=py,r,matlab,linux,git,latex,md,bash,vscode,mysql" alt="常用工具" />
@@ -177,6 +197,8 @@
 </p>
 
 </details>
+
+---
 
 <div align="center">
   <img src="assets/images/divider.svg" alt="" width="56%" />
