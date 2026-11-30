@@ -142,9 +142,12 @@
   </picture>
 </p>
 
-<!-- 活动曲线外部图片暂不可用；保留原服务说明，先使用 GitHub 原生活动记录入口。 -->
 <p align="center">
-  <a href="https://github.com/yen-chiu?tab=overview">查看 GitHub 活动记录 ↗</a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/images/activity/activity-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/images/activity/activity-light.svg" />
+    <img src="assets/images/activity/activity-light.svg" alt="最近 31 天活动曲线" width="680" />
+  </picture>
 </p>
 
 <p align="center">
@@ -187,7 +190,7 @@
 <!-- 贪吃蛇：https://github.com/Platane/snk （.github/workflows/snake.yml 每天自动更新） -->
 <!-- 连续贡献：https://github.com/DenverCoder1/github-readme-streak-stats -->
 <!-- 统计卡与常用语言：https://github.com/anuraghazra/github-readme-stats -->
-<!-- 活动曲线：https://github.com/Ashutosh00710/github-readme-activity-graph -->
+<!-- 活动曲线：.github/workflows/activity-graph.yml 自动生成本地 SVG -->
 <!-- 打字机：https://github.com/DenverCoder1/readme-typing-svg -->
 <!-- 访客数：https://github.com/antonkomarev/github-profile-views-counter -->
 <!-- Emoji：https://emojipedia.org/ -->
