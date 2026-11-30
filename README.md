@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://yenchiu.com">博客</a> · <a href="mailto:yenchiu.he@gmail.com">邮件</a> · <a href="https://github.com/yen-chiu?tab=repositories">仓库</a>
+  博客 <a href="https://yenchiu.com" title="博客">↗</a> · 邮件 <a href="mailto:yenchiu.he@gmail.com" title="邮件">↗</a> · 仓库 <a href="https://github.com/yen-chiu?tab=repositories" title="仓库">↗</a>
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 
 我是 Wendell。业余时间写点代码，也爱摄影、读书与旅行。
 
-用 Python、R 与 MATLAB 做数据分析和建模仿真，也折腾 Linux、博客和自动化小工具。代码之外，把读过的书、走过的地方与生活里的片段，慢慢写进[个人博客](https://yenchiu.com)。
+用 Python、R 与 MATLAB 做数据分析和建模仿真，也折腾 Linux、博客和自动化小工具。代码之外，把读过的书、走过的地方与生活里的片段，慢慢写进个人博客 [↗](https://yenchiu.com "个人博客")。
 
 > *记录本身，就是一种整理。*
 
@@ -46,7 +46,7 @@
 
 <sub>AFTER HOURS / 闲时</sub>
 
-把[异次元通讯](https://yenchiu.com/echora/play.html?a=miko)与[生命线](https://yenchiu.com/echora/play.html?a=lifeline)搬进浏览器，收在同一个手机抽屉里，让旧故事有个新入口。
+把异次元通讯 [↗](https://yenchiu.com/echora/play.html?a=miko "异次元通讯")与生命线 [↗](https://yenchiu.com/echora/play.html?a=lifeline "生命线")搬进浏览器，收在同一个手机抽屉里，让旧故事有个新入口。
 
 <sub>BASED IN / 长沙</sub>
 
@@ -65,7 +65,7 @@
 
 <sub>Astro · Vesper · GitHub Pages</sub>
 
-[访问网站](https://yenchiu.com/) · [项目源码](https://github.com/yen-chiu/yen-chiu.github.io)
+访问网站 [↗](https://yenchiu.com/ "访问网站") · 项目源码 [↗](https://github.com/yen-chiu/yen-chiu.github.io "项目源码")
 
 ---
 
@@ -77,7 +77,7 @@
 
 <sub>HTML · CSS · JavaScript</sub>
 
-[访问网站](https://yenchiu.com/echora/) · [项目源码](https://github.com/yen-chiu/echora)
+访问网站 [↗](https://yenchiu.com/echora/ "访问网站") · 项目源码 [↗](https://github.com/yen-chiu/echora "项目源码")
 
 ---
 
@@ -89,7 +89,7 @@
 
 <sub>Astro · Starlight</sub>
 
-[查阅文档](https://yenchiu.com/folio/) · [项目源码](https://github.com/yen-chiu/folio)
+查阅文档 [↗](https://yenchiu.com/folio/ "查阅文档") · 项目源码 [↗](https://github.com/yen-chiu/folio "项目源码")
 
 ---
 
@@ -99,7 +99,7 @@
 
 为散文、随笔与诗，留一处安放之地。
 
-[阅读《余白》](https://yenchiu.com/journal/)
+阅读《余白》 [↗](https://yenchiu.com/journal/ "阅读《余白》")
 
 ---
 
@@ -111,9 +111,11 @@
 <sub>RECENT ENTRIES / 最近的三篇记录</sub>
 
 <!-- BLOG-POST-LIST:START -->
-- [Git 笔记：Squash Merge 与三种 PR 合并方式](https://yenchiu.com/blog/git-squash-merge)
-- [网址末尾那个斜杠，到底要不要？](https://yenchiu.com/blog/trailing-slash-301)
-- [把《异次元通讯·次元复苏》搬进浏览器](https://yenchiu.com/blog/miko-web)
+**1 · Git 笔记：Squash Merge 与三种 PR 合并方式** [↗](https://yenchiu.com/blog/git-squash-merge "阅读全文")
+
+**2 · 网址末尾那个斜杠，到底要不要？** [↗](https://yenchiu.com/blog/trailing-slash-301 "阅读全文")
+
+**3 · 把《异次元通讯·次元复苏》搬进浏览器** [↗](https://yenchiu.com/blog/miko-web "阅读全文")
 <!-- BLOG-POST-LIST:END -->
 
 ---
@@ -219,7 +221,7 @@
 <p align="center">读书，买花，长大。</p>
 
 <p align="center">
-  <sub>博客使用 <a href="https://astro.build">Astro</a> + <a href="https://github.com/yen-chiu/yen-chiu.github.io">Vesper 暮星</a></sub>
+  <sub>博客使用 Astro <a href="https://astro.build" title="Astro">↗</a> + Vesper 暮星 <a href="https://github.com/yen-chiu/yen-chiu.github.io" title="Vesper 暮星">↗</a></sub>
 </p>
 
 <!-- 资源 -->
