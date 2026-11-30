@@ -1,12 +1,12 @@
 name: Latest blog post workflow
 
 # 三种触发，互为兜底：
-# - schedule：每周一早上（北京时间）自动抓一次
+# - schedule：每天早上 06:17（北京时间）自动抓一次
 # - workflow_dispatch：想立刻更新时手动跑
 # - push：仓库有别的改动时就顺手同步一次（README 本身不触发，否则会绕成环）
 on:
   schedule:
-    - cron: '17 22 * * 0'
+    - cron: '17 22 * * *'
   workflow_dispatch:
   push:
     branches: [master]
@@ -34,7 +34,7 @@ jobs:
         uses: gautamkrishnar/blog-post-workflow@1.9.7
         with:
           feed_list: 'https://yenchiu.com/rss.xml'
-          max_post_count: '5'
+          max_post_count: '3'
           commit_message: 'chore: 同步博客最新文章'
           retry_count: '3'
           retry_wait_time: '5000'
