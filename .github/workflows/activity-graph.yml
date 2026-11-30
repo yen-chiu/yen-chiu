@@ -1,0 +1,152 @@
+name: Activity graph
+
+on:
+  schedule:
+    - cron: "40 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - ".github/workflows/activity-graph.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: activity-graph
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate light and dark SVGs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import json
+          import math
+          import os
+          import pathlib
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          query = """
+          query($login: String!) {
+            user(login: $login) {
+              contributionsCollection {
+                contributionCalendar {
+                  weeks { contributionDays { date contributionCount } }
+                }
+              }
+            }
+          }
+          """
+          payload = json.dumps({"query": query, "variables": {"login": os.environ["PROFILE_LOGIN"]}}).encode()
+          request = urllib.request.Request("https://api.github.com/graphql", data=payload, headers={
+              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+              "Content-Type": "application/json",
+              "User-Agent": "profile-activity-generator",
+          })
+          with urllib.request.urlopen(request, timeout=45) as response:
+              data = json.load(response)
+          if data.get("errors"):
+              raise RuntimeError("GitHub GraphQL returned errors: " + str(data["errors"]))
+          weeks = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+          calendar = {dt.date.fromisoformat(d["date"]): d["contributionCount"]
+                      for week in weeks for d in week["contributionDays"]}
+          today = dt.datetime.now(dt.timezone.utc).date()
+          days = [today - dt.timedelta(days=i) for i in range(30, -1, -1)]
+          if any(d not in calendar for d in days):
+              raise RuntimeError("Contribution calendar is incomplete; preserving previous SVGs.")
+          counts = [calendar[d] for d in days]
+          if any(not isinstance(n, int) or n < 0 for n in counts):
+              raise RuntimeError("Invalid contribution counts")
+          max_count = max(counts)
+          raw_step = max(1, max_count / 4)
+          power = 10 ** math.floor(math.log10(raw_step))
+          step = next(n * power for n in (1, 2, 5, 10) if n * power >= raw_step)
+          step = max(1, int(step))
+          ceiling = max(step, math.ceil(max_count / step) * step)
+          left, right, top, bottom = 50, 657, 72, 214
+          points = [(left + (right-left)*i/30, bottom-(bottom-top)*n/ceiling)
+                    for i, n in enumerate(counts)]
+          line = " ".join(f"{x:.2f},{y:.2f}" for x,y in points)
+          folder = pathlib.Path("assets/images/activity")
+          folder.mkdir(parents=True, exist_ok=True)
+
+          def render(theme, ink, muted, grid, stroke, fill, point):
+              svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="680" height="260" viewBox="0 0 680 260" role="img" aria-labelledby="title desc">',
+                     '<title id="title">GitHub activity — last 31 days</title>',
+                     f'<desc id="desc">{sum(counts)} contributions from {days[0]} to {days[-1]} UTC.</desc>',
+                     f'<g font-family="Arial, Helvetica, sans-serif" fill="{ink}">',
+                     f'<text x="20" y="27" font-size="20" font-weight="600">GitHub Activity</text>',
+                     f'<text x="20" y="48" font-size="12" fill="{muted}">Last 31 days · UTC</text>',
+                     f'<text x="657" y="30" text-anchor="end" font-size="14" fill="{muted}">{sum(counts):,} contributions</text>']
+              for n in range(0, ceiling+1, step):
+                  y = bottom-(bottom-top)*n/ceiling
+                  svg += [f'<line x1="{left}" y1="{y:.2f}" x2="{right}" y2="{y:.2f}" stroke="{grid}" stroke-width="1"/>',
+                          f'<text x="43" y="{y+4:.2f}" text-anchor="end" font-size="11" fill="{muted}">{n}</text>']
+              svg.append(f'<polygon points="{left},{bottom} {line} {right},{bottom}" fill="{fill}" fill-opacity="0.18"/>')
+              svg.append(f'<polyline points="{line}" fill="none" stroke="{stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')
+              for (x,y), day, count in zip(points, days, counts):
+                  svg.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="2.5" fill="{point}"><title>{day}: {count} contributions</title></circle>')
+              for i in (0, 7, 14, 21, 30):
+                  x = points[i][0]
+                  anchor = "start" if i == 0 else "end" if i == 30 else "middle"
+                  svg.append(f'<text x="{x:.2f}" y="238" text-anchor="{anchor}" fill="{muted}" font-size="12">{days[i]:%m-%d}</text>')
+              svg.append('</g></svg>')
+              result = "\n".join(svg) + "\n"
+              ET.fromstring(result)
+              (folder / f"activity-{theme}.svg").write_text(result, encoding="utf-8")
+
+          render("light", "#242332", "#656572", "#dcdde6", "#6366f1", "#6366f1", "#6366f1")
+          render("dark", "#e6edf3", "#aab2c0", "#30363d", "#a78bfa", "#a78bfa", "#c4b5fd")
+
+          # Only replace the temporary link after both valid charts have been created.
+          readme = pathlib.Path("README.md")
+          original = readme.read_text(encoding="utf-8")
+          old = """<!-- 活动曲线外部图片暂不可用；保留原服务说明，先使用 GitHub 原生活动记录入口。 -->
+          <p align="center">
+            <a href="https://github.com/yen-chiu?tab=overview">查看 GitHub 活动记录 ↗</a>
+          </p>"""
+          new = """<p align="center">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="assets/images/activity/activity-dark.svg" />
+              <source media="(prefers-color-scheme: light)" srcset="assets/images/activity/activity-light.svg" />
+              <img src="assets/images/activity/activity-light.svg" alt="最近 31 天活动曲线" width="680" />
+            </picture>
+          </p>"""
+          if old in original:
+              updated = original.replace(old, new, 1).replace(
+                  "<!-- 活动曲线：https://github.com/Ashutosh00710/github-readme-activity-graph -->",
+                  "<!-- 活动曲线：.github/workflows/activity-graph.yml 自动生成本地 SVG -->")
+              readme.write_text(updated, encoding="utf-8")
+          elif "assets/images/activity/activity-light.svg" not in original:
+              raise RuntimeError("README activity slot changed; refusing to overwrite it.")
+          PY
+      - name: Commit generated charts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/images/activity README.md
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "chore: refresh activity graph / 更新活动曲线"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin master; then
+              if git push origin HEAD:master; then
+                exit 0
+              fi
+            else
+              git rebase --abort || true
+              exit 1
+            fi
+            sleep 5
+          done
+          exit 1
