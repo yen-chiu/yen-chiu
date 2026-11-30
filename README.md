@@ -55,37 +55,49 @@
   <img src="assets/images/editorial/projects-light.svg" alt="作品 · Made with care." width="540" />
 </picture>
 
-### [Vesper 暮星]
+### 01 · Vesper 暮星
 
-<sub>PERSONAL WEBSITE / 个人网站</sub>(https://yenchiu.com)
+<sub>PERSONAL WEBSITE / 个人网站</sub>
 
 技术实践、阅读笔记与生活片段。一个长期维护，也不断做减法的个人网站。
 
-<sub>Astro · Vesper · GitHub Pages &nbsp; / &nbsp; [源码 ↗](https://github.com/yen-chiu/yen-chiu.github.io)</sub>
+<sub>Astro · Vesper · GitHub Pages</sub>
 
-### [Echora]
+[访问网站](https://yenchiu.com/) · [项目源码](https://github.com/yen-chiu/yen-chiu.github.io)
 
-<sub>CONVERSATION & STORIES / 对话与故事</sub>(https://yenchiu.com/echora/)
+---
+
+### 02 · Echora
+
+<sub>CONVERSATION & STORIES / 对话与故事</sub>
 
 与念真聊天，也收藏互动故事和两个网页版老游戏。
 
-<sub>HTML · CSS · JavaScript &nbsp; / &nbsp; [源码 ↗](https://github.com/yen-chiu/echora)</sub>
+<sub>HTML · CSS · JavaScript</sub>
 
-### [Folio]
+[访问网站](https://yenchiu.com/echora/) · [项目源码](https://github.com/yen-chiu/echora)
 
-<sub>NOTES & REFERENCES / 笔记与资料</sub>(https://yenchiu.com/folio/)
+---
+
+### 03 · Folio
+
+<sub>NOTES & REFERENCES / 笔记与资料</sub>
 
 建站笔记、工具备忘与知识整理。从 WendellManual 迁移而来，留给下次需要翻阅的时候。
 
-<sub>Astro · Starlight &nbsp; / &nbsp; [源码 ↗](https://github.com/yen-chiu/folio)</sub>
+<sub>Astro · Starlight</sub>
 
-### [余白]
+[查阅文档](https://yenchiu.com/folio/) · [项目源码](https://github.com/yen-chiu/folio)
 
-<sub>LITERARY JOURNAL / 文学期刊</sub>(https://yenchiu.com/journal/)
+---
+
+### 04 · 余白
+
+<sub>LITERARY JOURNAL / 文学期刊</sub>
 
 为散文、随笔与诗，留一处安放之地。
 
-<sub>读书与写作 &nbsp; / &nbsp; [阅读《余白》 ↗](https://yenchiu.com/journal/)</sub>
+[阅读《余白》](https://yenchiu.com/journal/)
 
 ---
 
