@@ -200,10 +200,15 @@
 
 ---
 
-<div align="center">
+<p align="center">
   <img src="assets/images/divider.svg" alt="" width="56%" />
-  <sub>读书，买花，长大。 · 博客使用 <a href="https://astro.build">Astro</a> + <a href="https://github.com/yen-chiu/yen-chiu.github.io">Vesper 暮星</a></sub>
-</div>
+</p>
+
+<p align="center">读书，买花，长大。</p>
+
+<p align="center">
+  <sub>博客使用 <a href="https://astro.build">Astro</a> + <a href="https://github.com/yen-chiu/yen-chiu.github.io">Vesper 暮星</a></sub>
+</p>
 
 <!-- 资源 -->
 <!-- 头图：自制 SVG，assets/images/hero-light.svg / hero-dark.svg -->
