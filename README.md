@@ -111,14 +111,14 @@
 <sub>RECENT ENTRIES / 最近的三篇记录</sub>
 
 <!-- BLOG-POST-LIST:START -->
-**1 · Git 笔记：Squash Merge 与三种 PR 合并方式**  
+**1 · 光从这里经过**  
+〔阅读全文〕 [⌘](https://yenchiu.com/blog/light-passes-here "阅读全文")
+
+**2 · Git 笔记：Squash Merge 与三种 PR 合并方式**  
 〔阅读全文〕 [⌘](https://yenchiu.com/blog/git-squash-merge "阅读全文")
 
-**2 · 网址末尾那个斜杠，到底要不要？**  
+**3 · 网址末尾那个斜杠，到底要不要？**  
 〔阅读全文〕 [⌘](https://yenchiu.com/blog/trailing-slash-301 "阅读全文")
-
-**3 · 把《异次元通讯·次元复苏》搬进浏览器**  
-〔阅读全文〕 [⌘](https://yenchiu.com/blog/miko-web "阅读全文")
 
 
 <!-- BLOG-POST-LIST:END -->
